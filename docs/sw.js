@@ -3,35 +3,35 @@
    cache-first pour le même origine, révision atomique par nom de cache versionné.
    Une nouvelle version s'installe en arrière-plan puis s'active sur demande (message SKIP_WAITING)
    pour ne jamais changer le code sous un utilisateur en train d'animer. */
-const VERSION = 'papier-studio-v1.0.0';
+const VERSION = 'papier-studio-v1.0.1';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
   './css/theme.css',
-  './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './src/main.js',
-  './src/core/math2d.js',
+  './icons/icon.svg',
   './src/core/db.js',
+  './src/core/math2d.js',
   './src/core/project.js',
   './src/engine/image-processor.js',
   './src/engine/image-worker.js',
   './src/engine/rig-engine.js',
-  './src/engine/webgl-renderer.js',
   './src/engine/timeline-app.js',
-  './src/io/zip.js',
-  './src/io/gif-encoder.js',
-  './src/io/webm-muxer.js',
-  './src/io/mp4-muxer.js',
+  './src/engine/webgl-renderer.js',
   './src/io/exporter.js',
+  './src/io/gif-encoder.js',
+  './src/io/mp4-muxer.js',
+  './src/io/webm-muxer.js',
+  './src/io/zip.js',
+  './src/main.js',
   './src/ui/dom.js',
-  './src/ui/scan-view.js',
+  './src/ui/export-view.js',
   './src/ui/rig-view.js',
-  './src/ui/stage-view.js',
-  './src/ui/export-view.js'
+  './src/ui/scan-view.js',
+  './src/ui/stage-view.js'
 ];
 
 self.addEventListener('install', (event) => {

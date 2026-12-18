@@ -351,10 +351,19 @@ class App {
   }
 }
 
-const app = new App();
-window.__papier = app; // accès console / tests
-app.boot().catch((err) => {
+/** Échec au démarrage : message explicite dans le dock et la zone de travail (jamais d'écran vide). */
+function fatal(err) {
   console.error(err);
-  document.getElementById('viewport-hud').textContent = `ERREUR : ${err.message}`;
-  toast(err.message, true, 10000);
-});
+  const msg = /WebGL2/.test(err.message)
+    ? 'WebGL2 indisponible : activer l’accélération matérielle du navigateur ou utiliser Chrome, Edge, Firefox ou Safari récents.'
+    : err.message;
+  document.getElementById('viewport-hud').textContent = `ERREUR · ${msg}`;
+  document.getElementById('dock').replaceChildren(h('div', { class: 'section' }, h('h3', {}, 'DÉMARRAGE IMPOSSIBLE'), h('p', { class: 'hint' }, msg)));
+  toast(msg, true, 12000);
+}
+
+try {
+  const app = new App();
+  window.__papier = app; // accès console / tests
+  app.boot().catch(fatal);
+} catch (err) { fatal(err); }

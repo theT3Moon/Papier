@@ -3,7 +3,7 @@
    cache-first pour le même origine, révision atomique par nom de cache versionné.
    Une nouvelle version s'installe en arrière-plan puis s'active sur demande (message SKIP_WAITING)
    pour ne jamais changer le code sous un utilisateur en train d'animer. */
-const VERSION = 'papier-studio-v1.0.1';
+const VERSION = 'papier-studio-v1.0.2';
 const SHELL = [
   './',
   './index.html',

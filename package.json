@@ -1,0 +1,23 @@
+{
+  "name": "papier-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio local-first d'animation papier découpé (WebGL2, PWA, Capacitor Android).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "serve": "npx --yes http-server docs -p 8080 -c-1",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "apk:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "apk:release": "npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  }
+}

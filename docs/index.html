@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0e">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Studio local-first d'animation papier découpé : scan A4, détourage déterministe, maillage Delaunay, squelette 2D, parallaxe multiplan, export MP4/WebM/GIF/PNG. Hors ligne, sans serveur.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PAPIER·STUDIO — animation papier découpé, hors ligne</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/theme.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PAPIER·STUDIO","applicationCategory":"MultimediaApplication","applicationSubCategory":"2D cut-out animation","operatingSystem":"Web, Windows, macOS, Linux, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Redressement A4 par homographie","Détourage déterministe local (Otsu, seuillage adaptatif, HSV corrigé)","Maillage de Delaunay conforme","Squelette 2D, poids par diffusion thermique, IK 2 os","Caméra multiplan et parallaxe 2.5D","Mode Performer","Export MP4, WebM, GIF, PNG"],"inLanguage":"fr","isAccessibleForFree":true}
+</script>
+</head>
+<body class="dock-left" data-tab="scan">
+<header id="topbar">
+  <button id="dock-toggle" class="icon-btn only-narrow" aria-label="Afficher les outils" title="Outils">☰</button>
+  <div class="brand" aria-label="PAPIER·STUDIO">PAPIER<span>·</span>STUDIO</div>
+  <input id="project-name" class="mono" aria-label="Nom du projet" spellcheck="false" maxlength="60">
+  <nav id="tabs" role="tablist" aria-label="Ateliers">
+    <button role="tab" data-tab="scan"><b>1</b><span>SCAN</span></button>
+    <button role="tab" data-tab="rig"><b>2</b><span>RIG</span></button>
+    <button role="tab" data-tab="stage"><b>3</b><span>SCÈNE</span></button>
+    <button role="tab" data-tab="export"><b>4</b><span>EXPORT</span></button>
+  </nav>
+  <div class="actions">
+    <button id="btn-undo" class="icon-btn" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
+    <button id="btn-redo" class="icon-btn" title="Rétablir (Ctrl+Shift+Z)" aria-label="Rétablir">↷</button>
+    <button id="btn-swap" class="icon-btn" title="Dock gauche / droite" aria-label="Inverser le dock">⇄</button>
+    <button id="btn-full" class="icon-btn" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    <button id="btn-projects" class="icon-btn" title="Projets" aria-label="Projets">▤</button>
+  </div>
+</header>
+
+<main id="workspace">
+  <aside id="dock" aria-label="Outils de l'atelier"></aside>
+  <section id="viewport" aria-label="Zone de travail">
+    <canvas id="scan-canvas"></canvas>
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="overlay-canvas"></canvas>
+    <div id="viewport-hud" class="mono" aria-live="polite"></div>
+    <div id="drop-hint" hidden>Déposer une photo ou un scan A4</div>
+  </section>
+</main>
+
+<footer id="timeline" aria-label="Timeline">
+  <div id="transport"></div>
+  <canvas id="timeline-canvas"></canvas>
+</footer>
+
+<dialog id="projects-dialog" aria-label="Projets"></dialog>
+<div id="progress" hidden><div class="track"><div class="bar"></div></div><span class="mono"></span><button class="ghost" data-cancel>Annuler</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="file-input" accept="image/*" hidden>
+<input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+<input type="file" id="audio-input" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
+<input type="file" id="project-input" accept=".zip,application/zip" hidden>
+
+<noscript><p class="noscript">PAPIER·STUDIO nécessite JavaScript et WebGL2.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
